@@ -8,11 +8,11 @@ plugins {
 
 android {
     namespace 'com.kevinnzou.compose.swipebox'
-    compileSdk 33
+    compileSdk = 36
 
     defaultConfig {
         minSdk 21
-        targetSdk 32
+        targetSdk 36
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
