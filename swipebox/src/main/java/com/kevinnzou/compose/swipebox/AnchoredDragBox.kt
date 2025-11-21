@@ -1,9 +1,5 @@
 package com.kevinnzou.compose.swipebox
 
-import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.DecayAnimationSpec
-import androidx.compose.animation.core.SpringSpec
-import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.AnchoredDraggableState
 import androidx.compose.foundation.gestures.DraggableAnchors
@@ -190,37 +186,15 @@ enum class DragAnchors {
  * Create and [remember] a [AnchoredDraggableState] with the default animation clock.
  *
  * @param initialValue The initial value of the state.
- * @param positionalThreshold The positional threshold, in px, to be used when calculating the
- * target state while a drag is in progress and when settling after the drag ends. This is the
- * distance from the start of a transition. It will be, depending on the direction of the
- * interaction, added or subtracted from/to the origin offset. It should always be a positive value.
- * @param velocityThreshold The velocity threshold (in px per second) that the end velocity has to
- * exceed in order to animate to the next state, even if the [positionalThreshold] has not been
- * reached.
- * @param snapAnimationSpec The default animation that will be used to animate to a new state.
- * @param decayAnimationSpec The animation spec for decay animations.
- * @param confirmValueChange Optional callback invoked to confirm or veto a pending state change.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun rememberAnchoredDraggableState(
     initialValue: DragAnchors = DragAnchors.Center,
-    positionalThreshold: (totalDistance: Float) -> Float = { totalDistance -> totalDistance * 0.5f },
-    velocityThreshold: Dp = 100.dp,
-    snapAnimationSpec: AnimationSpec<Float> = SpringSpec(),
-    decayAnimationSpec: DecayAnimationSpec<Float> = exponentialDecay(),
-    confirmValueChange: (DragAnchors) -> Boolean = { true }
 ): AnchoredDraggableState<DragAnchors> {
-    val density = LocalDensity.current
-    val velocityThresholdPx = with(density) { velocityThreshold.toPx() }
     return remember {
         AnchoredDraggableState(
             initialValue = initialValue,
-            positionalThreshold = positionalThreshold,
-            velocityThreshold = { velocityThresholdPx },
-            snapAnimationSpec = snapAnimationSpec,
-            decayAnimationSpec = decayAnimationSpec,
-            confirmValueChange = confirmValueChange
         )
     }
 }
@@ -230,38 +204,16 @@ fun rememberAnchoredDraggableState(
  *
  * @param key The key to be used to save and restore the state.
  * @param initialValue The initial value of the state.
- * @param positionalThreshold The positional threshold, in px, to be used when calculating the
- * target state while a drag is in progress and when settling after the drag ends. This is the
- * distance from the start of a transition. It will be, depending on the direction of the
- * interaction, added or subtracted from/to the origin offset. It should always be a positive value.
- * @param velocityThreshold The velocity threshold (in px per second) that the end velocity has to
- * exceed in order to animate to the next state, even if the [positionalThreshold] has not been
- * reached.
- * @param snapAnimationSpec The default animation that will be used to animate to a new state.
- * @param decayAnimationSpec The animation spec for decay animations.
- * @param confirmValueChange Optional callback invoked to confirm or veto a pending state change.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun rememberAnchoredDraggableState(
     key: Any?,
     initialValue: DragAnchors = DragAnchors.Center,
-    positionalThreshold: (totalDistance: Float) -> Float = { totalDistance -> totalDistance * 0.5f },
-    velocityThreshold: Dp = 100.dp,
-    snapAnimationSpec: AnimationSpec<Float> = SpringSpec(),
-    decayAnimationSpec: DecayAnimationSpec<Float> = exponentialDecay(),
-    confirmValueChange: (DragAnchors) -> Boolean = { true }
 ): AnchoredDraggableState<DragAnchors> {
-    val density = LocalDensity.current
-    val velocityThresholdPx = with(density) { velocityThreshold.toPx() }
     return remember(key) {
         AnchoredDraggableState(
             initialValue = initialValue,
-            positionalThreshold = positionalThreshold,
-            velocityThreshold = { velocityThresholdPx },
-            snapAnimationSpec = snapAnimationSpec,
-            decayAnimationSpec = decayAnimationSpec,
-            confirmValueChange = confirmValueChange
         )
     }
 }
